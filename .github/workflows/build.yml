@@ -4,9 +4,17 @@ on:
   push:
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
+    env:
+      KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+      KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+      KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+      KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
     steps:
       - uses: actions/checkout@v4
 
@@ -17,13 +25,30 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v4
 
-      - name: Debug APK derle
+      - name: Keystore hazırla
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.keystore"
+            echo "KEYSTORE_PATH=$RUNNER_TEMP/release.keystore" >> "$GITHUB_ENV"
+            echo "Sabit release anahtarı ile imzalanacak."
+          else
+            echo "::warning title=Keystore secret'ları yok::KEYSTORE_BASE64, KEYSTORE_PASSWORD, KEY_ALIAS veya KEY_PASSWORD tanımlı değil. APK debug anahtarıyla imzalanacak; bu APK ile sonraki sürümler arasında silmeden güncelleme çalışmayabilir. README'deki adımlarla secret'ları ekle."
+          fi
+
+      - name: APK derle
         run: |
           chmod +x gradlew
-          ./gradlew assembleDebug --stacktrace
+          ./gradlew assembleRelease --stacktrace
 
-      - uses: actions/upload-artifact@v4
+      - name: APK adını ayarla
+        run: cp app/build/outputs/apk/release/app-release.apk reels-limit.apk
+
+      - name: GitHub Release oluştur
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
         with:
-          name: reels-limit-apk
-          path: app/build/outputs/apk/debug/*.apk
-          if-no-files-found: error
+          tag_name: v1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
+          name: Reels Limit v1.0.${{ github.run_number }}
+          make_latest: true
+          files: reels-limit.apk

@@ -15,9 +15,30 @@ android {
         versionName = "1.0"
     }
 
+    // Keystore bilgileri ortam değişkenlerinden gelir (GitHub Secrets). Yoksa debug imzası kullanılır.
+    val ksPath = System.getenv("KEYSTORE_PATH")
+    val ksPassword = System.getenv("KEYSTORE_PASSWORD")
+    val ksAlias = System.getenv("KEY_ALIAS")
+    val ksKeyPassword = System.getenv("KEY_PASSWORD")
+    val hasReleaseKey = !ksPath.isNullOrBlank() && file(ksPath).exists() &&
+        !ksPassword.isNullOrBlank() && !ksAlias.isNullOrBlank() && !ksKeyPassword.isNullOrBlank()
+
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = file(ksPath!!)
+                storePassword = ksPassword
+                keyAlias = ksAlias
+                keyPassword = ksKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
             isMinifyEnabled = false
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release")
+            else signingConfigs.getByName("debug")
         }
     }
 

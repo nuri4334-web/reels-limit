@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.ReelsLimit" parent="android:Theme.DeviceDefault.NoActionBar" />
+    <color name="ic_launcher_background">#6C3FD6</color>
+</resources>

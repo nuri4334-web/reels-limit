@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Reels Limit</string>
+    <string name="accessibility_description">Instagram Reels ve YouTube Shorts ekranlarında geçirdiğin süreyi sayar ve günlük limitin dolunca seni o ekrandan çıkarır. Yalnızca Instagram ve YouTube uygulamalarını izler; mesajlar, akış, arama ve normal videolar etkilenmez. Hiçbir veri cihazından dışarı gönderilmez.</string>
+</resources>

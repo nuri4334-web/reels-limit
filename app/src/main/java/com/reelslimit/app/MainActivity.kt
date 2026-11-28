@@ -36,6 +36,10 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.SnackbarHost
 import androidx.compose.material3.SnackbarHostState
@@ -116,6 +120,8 @@ fun HomeScreen() {
     var selectionMsg by remember { mutableStateOf<String?>(null) }
     var pendingLimit by remember { mutableStateOf<Int?>(null) }
     var confirmMsg by remember { mutableStateOf("") }
+    var customText by remember { mutableStateOf("") }
+    val focus = LocalFocusManager.current
     val entries by DebugLog.entries.collectAsState()
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -256,6 +262,37 @@ fun HomeScreen() {
                                 label = { Text("$v dk") },
                             )
                         }
+                    }
+                    // Manuel dakika girişi
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        OutlinedTextField(
+                            value = customText,
+                            onValueChange = { t -> customText = t.filter { it.isDigit() }.take(3) },
+                            label = { Text("Kendin gir (dk)") },
+                            singleLine = true,
+                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                            modifier = Modifier.weight(1f),
+                        )
+                        Button(onClick = {
+                            val v = customText.toIntOrNull()
+                            if (v == null || v < Store.MIN_LIMIT || v > Store.MAX_LIMIT) {
+                                Toast.makeText(
+                                    ctx,
+                                    "${Store.MIN_LIMIT}–${Store.MAX_LIMIT} dk arası bir değer gir",
+                                    Toast.LENGTH_SHORT,
+                                ).show()
+                            } else {
+                                focus.clearFocus()
+                                customText = ""
+                                onChipClick(v)
+                            }
+                        }) { Text("Ayarla") }
+                    }
+                    if (chosen && limit !in Store.LIMITS) {
+                        Text("Şu anki limit: $limit dk", fontWeight = FontWeight.SemiBold)
                     }
                     val msg = selectionMsg
                     if (msg != null) Text(msg, fontWeight = FontWeight.Medium)

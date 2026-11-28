@@ -11,8 +11,10 @@ android {
         applicationId = "com.reelslimit.app"
         minSdk = 26
         targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        // Her Actions derlemesinde artar; yeni sürüm eskisinin üzerine kurulabilsin.
+        val runNumber = System.getenv("GITHUB_RUN_NUMBER")?.toIntOrNull() ?: 1
+        versionCode = runNumber
+        versionName = "1.0.$runNumber"
     }
 
     // Keystore bilgileri ortam değişkenlerinden gelir (GitHub Secrets). Yoksa debug imzası kullanılır.

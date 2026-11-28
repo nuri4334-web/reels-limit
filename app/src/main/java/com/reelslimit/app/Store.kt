@@ -16,6 +16,8 @@ object Store {
     const val DEFAULT_LIMIT_MIN = 30
 
     val LIMITS = listOf(5, 10, 15, 20, 30, 45, 60)
+    const val MIN_LIMIT = 1
+    const val MAX_LIMIT = 240
 
     private fun prefs(c: Context) =
         c.applicationContext.getSharedPreferences(FILE, Context.MODE_PRIVATE)

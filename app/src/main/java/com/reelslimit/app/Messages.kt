@@ -30,11 +30,18 @@ object Messages {
         "Bu limit değil, mesai.",
     )
 
+    /** 60 dk üstü (manuel giriş) */
+    val SELECT_EXTREME = listOf(
+        "Bu süreyle bir dil öğrenirdin. Ama tabii, kediler daha önemli.",
+        "Bu artık hobi değil, yarı zamanlı iş. Maaş da yok üstelik.",
+    )
+
     fun randomIncreaseConfirm(): String = INCREASE_CONFIRM.random()
 
     fun selectionFor(minutes: Int): String = when {
         minutes <= 10 -> SELECT_POSITIVE
         minutes <= 30 -> SELECT_NEUTRAL
-        else -> SELECT_IRONIC
+        minutes <= 60 -> SELECT_IRONIC
+        else -> SELECT_EXTREME
     }.random()
 }

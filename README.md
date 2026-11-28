@@ -16,15 +16,18 @@ Hedef: Samsung Galaxy A72, Android 14 (One UI 6.1) — minSdk 26, targetSdk 34.
 
 ## Kurulum
 
-1. **APK'yı indir:** GitHub'da bu reponun **Releases** bölümüne gir (sağ taraf), en son sürümdeki `reels-limit.apk` dosyasını telefona indir.
-2. **Bilinmeyen kaynaklardan kurulum izni:** APK'yı açarken çıkan uyarıda "Ayarlar"a dokunup tarayıcın/dosya yöneticin için *Bu kaynaktan izin ver*'i aç, sonra kurulumu tamamla.
-3. **Kısıtlı ayarlara izin ver:** Ayarlar > Uygulamalar > Reels Limit > ⋮ (sağ üst) > **"Kısıtlı ayarlara izin ver"**. (Android 13+ yandan yüklenen uygulamalarda erişilebilirlik bu adımdan önce kapalı kalır.)
-4. **Erişilebilirliği aç:** Ayarlar > Erişilebilirlik > Yüklü uygulamalar > Reels Limit > aç.
-5. **Pili sınırsız yap:** Ayarlar > Uygulamalar > Reels Limit > Pil > **"Sınırsız"**. (One UI servisi arka planda öldürmesin diye.)
+📹 **Kurulum videosu:** [docs/kurulum.mp4](docs/kurulum.mp4)
 
-Sonra uygulamayı açıp günlük limitini seç.
+1. **APK'yı indir:** https://github.com/nuri4334-web/reels-limit/releases/latest/download/reels-limit.apk
+2. **Kur:** Play Protect "Uygulama engellendi" derse **Diğer ayrıntılar > Yine de yükleyin**'e dokun. Google'a gönderme sorusunda **Gönderme** diyebilirsin. (Bilinmeyen kaynak izni sorarsa tarayıcına/Dosyalarım'a izin ver.)
+3. **Erişilebilirliği dene:** Uygulamada **Erişilebilirlik ayarını aç** > Yüklü uygulamalar > Reels Limit. "Kısıtlanmış ayar" uyarısı çıkar → **Tamam**.
+4. **Kısıtlı ayarlara izin ver:** Ayarlar > Uygulamalar > Reels Limit > sağ üstteki **⋮** > **Kısıtlanmış ayarlara izin ver**.
+5. **Erişilebilirliği aç:** Ayarlar > Erişilebilirlik > Yüklü uygulamalar > Reels Limit > aç > **İzin ver**.
+6. **Arka planda kapanmasın:** Ayarlar > Uygulamalar > Reels Limit'te **"Uyg. kullanılmıyorsa izinleri kaldır"**ı kapat, **Pil > Kısıtlanmamış** seç.
 
-📹 Kurulum videosu: [docs/kurulum.mp4](docs/kurulum.mp4) <!-- videoyu docs/kurulum.mp4 olarak ekle veya bu linki değiştir -->
+Sonra uygulamayı açıp günlük limitini seç (hazır butonlar veya 1–240 dk elle giriş).
+
+> **Güncelleme notu:** Yeni sürümü aynı linkten indirip üzerine kur (eskisini silme, ayarların korunur). Android güncellemeden sonra Erişilebilirlik servisini kapatır; 3–5. adımlarla tekrar aç.
 
 ## Algılama bozulursa
 

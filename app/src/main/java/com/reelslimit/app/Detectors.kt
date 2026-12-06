@@ -3,7 +3,10 @@ package com.reelslimit.app
 import android.view.accessibility.AccessibilityNodeInfo
 
 /** Hangi kısa video ekranında olduğumuz. */
-enum class Surface { NONE, INSTAGRAM_REELS, YOUTUBE_SHORTS }
+enum class Surface { NONE, INSTAGRAM_APP, YOUTUBE_SHORTS }
+
+/** true: Instagram'ın TAMAMI sayılır ve limit dolunca tamamen kapanır. false: sadece Reels. */
+const val INSTAGRAM_WHOLE_APP = true
 
 /** content-description eşleşmesi. requireSelected=true ise sadece seçili (aktif) sekme sayılır. */
 data class DescRule(val keyword: String, val requireSelected: Boolean)
@@ -44,14 +47,16 @@ object Detectors {
      */
     fun detect(root: AccessibilityNodeInfo, collector: MutableCollection<String>? = null): Surface {
         val pkg = root.packageName?.toString() ?: return Surface.NONE
+        if (pkg == PKG_INSTAGRAM && INSTAGRAM_WHOLE_APP && collector == null) return Surface.INSTAGRAM_APP
         val walk = when (pkg) {
             PKG_INSTAGRAM -> Walk(pkg, INSTAGRAM_ID_KEYWORDS, INSTAGRAM_ID_EXCLUDES, INSTAGRAM_DESC_RULES, collector)
             PKG_YOUTUBE -> Walk(pkg, YOUTUBE_ID_KEYWORDS, YOUTUBE_ID_EXCLUDES, YOUTUBE_DESC_RULES, collector)
             else -> return Surface.NONE
         }
         walk.visit(root, 0)
+        if (pkg == PKG_INSTAGRAM && INSTAGRAM_WHOLE_APP) return Surface.INSTAGRAM_APP
         if (!walk.found) return Surface.NONE
-        return if (pkg == PKG_INSTAGRAM) Surface.INSTAGRAM_REELS else Surface.YOUTUBE_SHORTS
+        return if (pkg == PKG_INSTAGRAM) Surface.INSTAGRAM_APP else Surface.YOUTUBE_SHORTS
     }
 
     private class Walk(

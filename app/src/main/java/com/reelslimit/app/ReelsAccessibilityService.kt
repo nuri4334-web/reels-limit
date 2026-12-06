@@ -175,11 +175,17 @@ class ReelsAccessibilityService : AccessibilityService() {
     private fun enforce() {
         if (enforcing) return
         enforcing = true
-        Toast.makeText(this, Messages.LIMIT_REACHED_TOAST, Toast.LENGTH_LONG).show()
-        attempt(0)
+        val insta = surface == Surface.INSTAGRAM_APP
+        Toast.makeText(
+            this,
+            if (insta) Messages.LIMIT_REACHED_INSTAGRAM else Messages.LIMIT_REACHED_SHORTS,
+            Toast.LENGTH_LONG,
+        ).show()
+        // Instagram'ın tamamı kapalı: geri ile uğraşmadan ana ekrana at.
+        attempt(if (insta) 2 else 0)
     }
 
-    /** Adım 0 ve 1: GERİ; hâlâ Reels/Shorts'taysa adım 2: ANA EKRAN. */
+    /** Adım 0 ve 1: GERİ; hâlâ Shorts'taysa adım 2: ANA EKRAN. Instagram doğrudan adım 2. */
     private fun attempt(step: Int) {
         val action = if (step < 2) GLOBAL_ACTION_BACK else GLOBAL_ACTION_HOME
         performGlobalAction(action)
@@ -187,6 +193,7 @@ class ReelsAccessibilityService : AccessibilityService() {
             if (step < 2 && stillInShortForm()) {
                 attempt(step + 1)
             } else {
+                if (step >= 2 && stillInShortForm()) performGlobalAction(GLOBAL_ACTION_HOME)
                 enforcing = false
                 surface = Surface.NONE
                 stopTicking()

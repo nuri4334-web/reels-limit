@@ -234,6 +234,7 @@ fun HomeScreen() {
             Card(Modifier.fillMaxWidth()) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Text("Bugün", fontWeight = FontWeight.SemiBold)
+                    Text("Instagram (tamamı) + YouTube Shorts, ortak süre", style = MaterialTheme.typography.bodySmall)
                     LinearProgressIndicator(
                         progress = { progress },
                         modifier = Modifier

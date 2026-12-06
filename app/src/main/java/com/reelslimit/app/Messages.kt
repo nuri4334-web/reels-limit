@@ -2,7 +2,8 @@ package com.reelslimit.app
 
 /** Tüm kullanıcıya gösterilen mesajlar burada. Listelere satır ekleyip çıkarabilirsin. */
 object Messages {
-    const val LIMIT_REACHED_TOAST = "Bugünlük Reels/Shorts limitin doldu"
+    const val LIMIT_REACHED_INSTAGRAM = "Bugünlük süren doldu. Instagram yarına kadar kapalı 🔒"
+    const val LIMIT_REACHED_SHORTS = "Bugünlük süren doldu. Shorts yarına kadar kapalı, normal videolar açık."
     const val DECREASE_SNACKBAR = "Daha az kaydırma, daha çok hayat. Güzel seçim!"
 
     /** Limit ARTIRILIRKEN onay diyaloğunda rastgele gösterilir. */

@@ -5,14 +5,10 @@ Instagram'ın ve YouTube'un geri kalanı (mesajlar, akış, arama, normal videol
 
 ## Ne yapar?
 
-- Erişilebilirlik servisi yalnızca `com.instagram.android` ve `com.google.android.youtube` uygulamalarını dinler.
-- Reels/Shorts ekranındayken saniye sayar; ekrandan çıkınca, uygulama değişince veya ekran kapanınca sayım durur.
-- Instagram ve YouTube **toplam tek limitten** düşer. Sayaç her gece 00:00'da sıfırlanır.
-- Limit dolunca otomatik **Geri** (gerekirse 2 kez), olmazsa **Ana ekran** yapar ve "Bugünlük Reels/Shorts limitin doldu" mesajını gösterir. O gün tekrar girersen her seferinde atılırsın.
-- Limit seçenekleri: 5, 10, 15, 20, 30, 45, 60 dk. Limit değişikliği hemen geçerli olur; artırırken onay diyaloğu çıkar.
-- Veriler yalnızca cihazda (SharedPreferences) tutulur, internet izni yoktur.
-
-Hedef: Samsung Galaxy A72, Android 14 (One UI 6.1) — minSdk 26, targetSdk 34.
+- **Instagram'da** geçirdiğin tüm süre (akış, mesaj, Reels) ve **YouTube Shorts'ta** geçirdiğin süre **tek ortak günlük limitten** düşer.
+- Limit dolunca **Instagram hiç açılmaz** (ana ekrana atar), **YouTube'da sadece Shorts** engellenir; normal videolar, arama vb. çalışır.
+- Sayaç her gece 00:00'da sıfırlanır. Limit hazır butonlardan veya elle (1–240 dk) seçilir.
+- Instagram'da sadece Reels'i saymak istersen `Detectors.kt` içindeki `INSTAGRAM_WHOLE_APP` değerini `false` yap.
 
 ## Kurulum
 

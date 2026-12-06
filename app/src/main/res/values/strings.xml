@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Reels Limit</string>
-    <string name="accessibility_description">Instagram'da ve YouTube Shorts'ta geçirdiğin süreyi ortak bir günlük limitten düşer. Limit dolunca Instagram açılmaz, YouTube'da ise sadece Shorts engellenir; normal videolar çalışır. Hiçbir veri cihazından dışarı gönderilmez.</string>
+    <string name="accessibility_description">Instagram\'da ve YouTube Shorts\'ta geçirdiğin süreyi ortak bir günlük limitten düşer. Limit dolunca Instagram açılmaz, YouTube\'da ise sadece Shorts engellenir; normal videolar çalışır. Hiçbir veri cihazından dışarı gönderilmez.</string>
 </resources>
